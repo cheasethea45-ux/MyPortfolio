@@ -5,9 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="My student portfolio showcasing my skills, projects, and learning journey."
+      content="Portfolio of Chea Sethea, an IT student exploring web development, C# programming, and computer networking."
     />
-    <title>My Portfolio | IT Student</title>
+    <title>Chea Sethea | IT Student Portfolio</title>
+    <script>
+      if (localStorage.getItem("theme") === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    </script>
     <link rel="stylesheet" href="style.css" />
   </head>
 
@@ -24,32 +29,76 @@
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
         <a href="#work">Projects</a>
-        <a href="#journey">Journey</a>
+        <a href="#contact">Contact</a>
       </nav>
 
-      <a href="#contact" class="nav-button">Let's connect ↗</a>
+      <div class="nav-actions">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Switch to light mode"
+          title="Toggle light / dark mode"
+        >
+          <!-- Sun icon (shown in dark mode) -->
+          <svg
+            class="icon-sun"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+            />
+          </svg>
+
+          <!-- Moon icon (shown in light mode) -->
+          <svg
+            class="icon-moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+          </svg>
+        </button>
+
+        <a href="#contact" class="nav-button">Let's connect ↗</a>
+      </div>
     </header>
 
     <main>
       <!-- HOME / HERO -->
       <section class="hero page-width" id="home">
         <div class="hero-text">
-          <div class="availability"></div>
+          <div class="availability">
+            <span class="status-dot" aria-hidden="true"></span>
+            IT STUDENT · LEARNING &amp; BUILDING
+          </div>
 
-          <p class="eyebrow">HELLO, EVERYONE I'M</p>
+          <p class="eyebrow">HELLO EVERYONE, I'M</p>
 
-          <h1>Chea Sethea <span class="orange">.</span></h1>
+          <h1>Chea Sethea<span class="orange">.</span></h1>
 
           <p class="hero-description">
             I'm an IT student exploring web development, C# programming, and
             computer networking. I enjoy turning what I learn into real projects
-            and improving my skills.
+            and improving my skills step by step.
           </p>
 
           <!-- SOCIAL MEDIA -->
           <div class="social-links">
             <a
-              href="https://github.com/YOUR_USERNAME"
+              href="https://github.com/cheasethea45-ux"
               target="_blank"
               rel="noopener noreferrer"
               class="social-card"
@@ -83,7 +132,7 @@
             </a>
 
             <a
-              href="https://t.me/YOUR_USERNAME"
+              href="https://t.me/theaz7771"
               target="_blank"
               rel="noopener noreferrer"
               class="social-card"
@@ -99,16 +148,6 @@
               <span class="social-arrow">↗</span>
             </a>
           </div>
-          <!--
-
-          <div class="hero-actions">
-            <a href="#work" class="button-primary">
-              Explore my work <span>↗</span>
-            </a>
-
-            <a href="#about" class="button-secondary"> Get to know me </a>
-          </div>
-        -->
 
           <div class="hero-meta">
             <div>
@@ -133,13 +172,12 @@
           <div class="portrait-frame">
             <img
               src="myimage.jpg"
-              alt="My black-and-white profile portrait"
+              alt="Black-and-white portrait of Chea Sethea"
               class="profile-photo"
             />
 
             <div class="image-overlay"></div>
 
-            <!-- TOP LABEL ONLY -->
             <div class="floating-label label-top">
               <span class="label-dot"></span>
               IT STUDENT
@@ -151,69 +189,44 @@
         </div>
       </section>
 
-      <!-- TECHNOLOGY TICKER -->
-      <div class="ticker" aria-label="Technologies I am learning">
-        <div class="ticker-track">
-          <span>HTML</span><b>✳</b> <span>CSS</span><b>✳</b> <span>C#</span
-          ><b>✳</b> <span>.NET</span><b>✳</b> <span>NETWORKING</span><b>✳</b>
-          <span>HTML</span><b>✳</b> <span>CSS</span><b>✳</b> <span>C#</span
-          ><b>✳</b> <span>.NET</span><b>✳</b> <span>NETWORKING</span><b>✳</b>
-        </div>
-      </div>
-
-      <!-- ABOUT ME -->
-      <section class="section page-width" id="about">
+      <!-- ABOUT -->
+      <section id="about" class="section page-width">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">A LITTLE ABOUT ME</p>
-            <h2>Behind the <span class="orange">code.</span></h2>
+            <p class="eyebrow">GET TO KNOW ME</p>
+            <h2>About <span class="orange">me.</span></h2>
           </div>
 
           <span class="section-number">01 / ABOUT</span>
         </div>
 
         <div class="about-layout">
-          <div class="about-main panel">
-            <span class="big-quote">“</span>
-
-            <h3>
-              I'm not just learning technology. I'm learning how to create with
-              it.
-            </h3>
+          <article class="about-main panel">
+            <!--
+            <div class="big-quote" aria-hidden="true">“</div>
+          -->
+            <h3>Hello, I'm <span class="orange">Sethea</span> 👋</h3>
 
             <p>
-              I'm currently developing my skills in information technology. From
-              building web pages to writing C# programs and studying computer
-              networks, every assignment is an opportunity to improve.
+              I'm a student who is passionate about technology and interested in
+              learning how websites and applications are created.
             </p>
 
             <p>
-              My goal is to become a capable developer who can turn ideas into
-              useful and thoughtful digital experiences.
+              I'm currently developing my skills in HTML, CSS, C#, and computer
+              networking. I enjoy exploring new ideas, solving problems, and
+              improving my abilities through practice and projects.
             </p>
-          </div>
 
-          <div class="about-side">
-            <article class="mini-panel panel">
-              <span class="mini-icon">⌘</span>
+            <p>
+              My goal is to become a skilled developer, create useful projects,
+              and continue learning new technologies step by step.
+            </p>
 
-              <div>
-                <p class="eyebrow">MY APPROACH</p>
-                <h3>Learn by doing.</h3>
-                <p>Practice, experiment, improve.</p>
-              </div>
-            </article>
-
-            <article class="mini-panel panel">
-              <span class="mini-icon">✳</span>
-
-              <div>
-                <p class="eyebrow">MY INTEREST</p>
-                <h3>Technology & creativity.</h3>
-                <p>Combining logic with design.</p>
-              </div>
-            </article>
-          </div>
+            <a href="#contact" class="button-primary about-cta">
+              Let's connect <span>↗</span>
+            </a>
+          </article>
         </div>
       </section>
 
@@ -234,7 +247,7 @@
             <span class="skill-symbol html-symbol">5</span>
             <h3>HTML</h3>
             <p>Page structure and semantic elements.</p>
-            <span class="skill-status">LEARNING & PRACTICING</span>
+            <span class="skill-status">LEARNING &amp; PRACTICING</span>
           </article>
 
           <article class="skill-item panel">
@@ -242,7 +255,7 @@
             <span class="skill-symbol css-symbol">3</span>
             <h3>CSS</h3>
             <p>Layouts, responsive design, and animations.</p>
-            <span class="skill-status">LEARNING & PRACTICING</span>
+            <span class="skill-status">LEARNING &amp; PRACTICING</span>
           </article>
 
           <article class="skill-item panel">
@@ -250,7 +263,7 @@
             <span class="skill-symbol csharp-symbol">C#</span>
             <h3>C# / .NET</h3>
             <p>Classes, methods, properties, and console programs.</p>
-            <span class="skill-status">LEARNING & PRACTICING</span>
+            <span class="skill-status">LEARNING &amp; PRACTICING</span>
           </article>
 
           <article class="skill-item panel">
@@ -258,7 +271,7 @@
             <span class="skill-symbol network-symbol">⌘</span>
             <h3>Networking</h3>
             <p>Network fundamentals, topologies, and protocols.</p>
-            <span class="skill-status">LEARNING & PRACTICING</span>
+            <span class="skill-status">LEARNING &amp; PRACTICING</span>
           </article>
         </div>
       </section>
@@ -268,7 +281,7 @@
         <div class="section-heading">
           <div>
             <p class="eyebrow">A SELECTION OF MY WORK</p>
-            <h2>Ideas into <span class="orange">projects.</span></h2>
+            <h2>My <span class="orange">projects.</span></h2>
           </div>
 
           <span class="section-number">03 / WORK</span>
@@ -296,7 +309,7 @@
 
               <p>
                 A responsive personal website designed to introduce me, present
-                my skills, and showcase my learning journey.
+                my skills, and showcase my practice projects.
               </p>
 
               <div class="project-tags">
@@ -371,93 +384,96 @@
             </div>
           </article>
         </div>
-
-        <p class="disclaimer">
-          Replace the sample projects with your actual assignments.
-        </p>
-      </section>
-
-      <!-- LEARNING JOURNEY -->
-      <section class="section page-width" id="journey">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">MY LEARNING JOURNEY</p>
-            <h2>Growing <span class="orange">step by step.</span></h2>
-          </div>
-
-          <span class="section-number">04 / JOURNEY</span>
-        </div>
-
-        <div class="timeline">
-          <article class="timeline-item">
-            <span class="timeline-dot"></span>
-            <div class="timeline-date">CURRENTLY</div>
-
-            <div class="timeline-card panel">
-              <p class="eyebrow">INFORMATION TECHNOLOGY</p>
-              <h3>Building my foundation</h3>
-
-              <p>
-                Studying programming, web development, networking, and computer
-                fundamentals.
-              </p>
-            </div>
-          </article>
-
-          <article class="timeline-item">
-            <span class="timeline-dot"></span>
-            <div class="timeline-date">NEXT STEP</div>
-
-            <div class="timeline-card panel">
-              <p class="eyebrow">PERSONAL DEVELOPMENT</p>
-              <h3>Creating more projects</h3>
-
-              <p>
-                Applying what I learn through practice projects and improving my
-                technical skills.
-              </p>
-            </div>
-          </article>
-        </div>
-
-        <p class="disclaimer">
-          Update this timeline with your real school and achievements.
-        </p>
       </section>
 
       <!-- CONTACT -->
-      <section class="contact-section page-width" id="contact">
+      <section class="section contact-section page-width" id="contact">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">GET IN TOUCH</p>
+            <h2>Let's <span class="orange">connect.</span></h2>
+          </div>
+
+          <span class="section-number">04 / CONTACT</span>
+        </div>
+
         <div class="contact-panel">
-          <p class="eyebrow">LET'S CONNECT</p>
-
-          <h2>
-            Every great idea<br />
-            starts with <span>hello.</span>
-          </h2>
-
           <p>
-            Interested in my work or want to connect? I'd be happy to hear from
-            you.
+            I'm still learning and growing as an IT student, so I'm always happy
+            to connect, talk about tech, or collaborate on practice projects.
           </p>
 
-          <a href="mailto:your.email@example.com" class="button-primary">
-            Email me ↗
-          </a>
+          <div class="contact-actions">
+            <a href="mailto:your.email@example.com" class="button-primary">
+              Email me <span>↗</span>
+            </a>
 
-          <p class="contact-note">
-            Replace the sample email with your real address.
-          </p>
+            <a
+              href="https://t.me/theaz7771"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="button-secondary"
+            >
+              Message on Telegram <span>↗</span>
+            </a>
+          </div>
+
+          <div class="contact-links">
+            <a
+              href="https://github.com/cheasethea45-ux"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub ↗
+            </a>
+            <a
+              href="https://www.facebook.com/YOUR_USERNAME"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Facebook ↗
+            </a>
+            <a
+              href="https://t.me/theaz7771"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              @theaz7771 ↗
+            </a>
+          </div>
         </div>
       </section>
     </main>
 
     <!-- FOOTER -->
     <footer class="footer page-width">
-      <a href="#home" class="logo">PORT<span>FOLIO.</span></a>
-
-      <p>Designed and built by Your Name · 2026</p>
-
-      <a href="#home" class="back-top">BACK TO TOP ↑</a>
+      <p>Designed and built by Chea Sethea · 2026</p>
     </footer>
+
+    <script>
+      const themeToggle = document.getElementById("theme-toggle");
+      const root = document.documentElement;
+
+      function applyTheme(theme) {
+        if (theme === "light") {
+          root.setAttribute("data-theme", "light");
+          themeToggle.setAttribute("aria-label", "Switch to dark mode");
+          themeToggle.setAttribute("aria-pressed", "true");
+        } else {
+          root.removeAttribute("data-theme");
+          themeToggle.setAttribute("aria-label", "Switch to light mode");
+          themeToggle.setAttribute("aria-pressed", "false");
+        }
+      }
+
+      applyTheme(localStorage.getItem("theme") === "light" ? "light" : "dark");
+
+      themeToggle.addEventListener("click", () => {
+        const nextTheme =
+          root.getAttribute("data-theme") === "light" ? "dark" : "light";
+        applyTheme(nextTheme);
+        localStorage.setItem("theme", nextTheme);
+      });
+    </script>
   </body>
 </html>
